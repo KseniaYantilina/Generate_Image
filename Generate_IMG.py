@@ -33,8 +33,9 @@ def run_async():
             window.after(0, lambda: show_result(result))
 
         loop = asyncio.new_event_loop()
-        asyncio.set_event_loop()
+        asyncio.set_event_loop(loop)
         loop.run_until_complete(obertka())
+
     threading.Thread(target=run_async_, daemon=True).start()
 
 
@@ -58,14 +59,17 @@ def show_result(url):
         #Конвертируем изображение для Tkinter
         img_tk = ImageTk.PhotoImage(img)
 
-        #Создаем метку для вывода изобржения
+        #Создаем метку для вывода изображения
         label = Label(img_window, image=img_tk)
         label.image = img_tk
         label.pack(padx=10, pady=10)
 
+        #кнопка закрытия
+        close_btn = Button(img_window, text="Закрыть", command=img_window.destroy)
+        close_btn.pack(pady=5)
+
     except Exception as e:
         mb.showerror("Ошибка", f"Не получилось загрузить изображение: {str(e)}")
-
 
 
 
