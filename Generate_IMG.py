@@ -45,7 +45,7 @@ def show_result(url):
         return
 
     try: #загрузка изображения по URL
-        response = requests(url)
+        response = requests.get(url)
         response.raise_for_status()
 
         #Создание картинки с помощью Pillow из текста
@@ -55,6 +55,11 @@ def show_result(url):
         #Создание нового окна для отображения изображения
         img_window = Toplevel(window)
         img_window.title("Сгенерированное изображение")
+
+        #Задаем масштаб для корректного отображения изображения
+        max_size = (800, 600)
+        if img.width > max_size[0] or img.height > max_size[1]:
+            img.thumbnail(max_size, Image.LANCZOS)
 
         #Конвертируем изображение для Tkinter
         img_tk = ImageTk.PhotoImage(img)
